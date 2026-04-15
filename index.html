@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>语伴评价 · Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone">
+    <!-- 资料页 -->
+    <div id="screen-profile" class="screen screen--active">
+      <header class="top-nav">
+        <button type="button" class="icon-btn" aria-label="返回">‹</button>
+        <div class="tabs">
+          <span class="tab active">个人档案</span>
+          <span class="tab">动态 49</span>
+          <span class="tab">荣誉</span>
+        </div>
+        <button type="button" class="icon-btn" aria-label="更多">⋯</button>
+      </header>
+
+      <main class="scroll">
+        <section class="profile-card">
+          <div class="profile-bg"></div>
+          <div class="profile-body">
+            <div class="avatar-wrap">
+              <img class="avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Beng" alt="" width="88" height="88" />
+            </div>
+            <div class="profile-row">
+              <div>
+                <div class="name-line">
+                  <span class="name">Beng</span>
+                  <span class="badge pink">♀23</span>
+                  <span class="badge vip">VIP+</span>
+                  <span class="badge lvl">Lv.22</span>
+                </div>
+                <div class="lang-line">CN ⇌ EN · JP · KR</div>
+              </div>
+              <div class="active-pill"><span class="dot"></span>4 分钟前活跃</div>
+            </div>
+            <div class="stats">
+              <div><strong>128</strong><span>关注</span></div>
+              <div><strong>3.2k</strong><span>粉丝</span></div>
+              <div><strong>358</strong><span>加入天数</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-panel">
+          <div class="stats-panel-inner">
+            <p class="muted">已加入 358 天 · 学习积分 2125</p>
+            <div class="mini-grid">
+              <div class="mini"><span class="mini-ico">译</span><small>42</small></div>
+              <div class="mini"><span class="mini-ico">记</span><small>18</small></div>
+              <div class="mini"><span class="mini-ico">拼</span><small>9</small></div>
+              <div class="mini"><span class="mini-ico">读</span><small>120</small></div>
+              <div class="mini"><span class="mini-ico">说</span><small>56</small></div>
+              <div class="mini"><span class="mini-ico">写</span><small>33</small></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="interests">
+          <h2 class="section-title">兴趣爱好</h2>
+          <div class="tags tags--muted">
+            <span>瑜伽</span><span>明日方舟</span><span>我的世界</span><span>手工 DIY</span>
+          </div>
+        </section>
+
+        <section class="praise-card" aria-labelledby="lp-reviews-title">
+          <div class="praise-head">
+            <div class="praise-title" id="lp-reviews-title">
+              <span class="bubble-ico" aria-hidden="true">💬</span>
+              语伴评价
+            </div>
+          </div>
+          <p class="praise-hint">学语言伙伴留下的标签与文字评价，展示在个人资料下方。</p>
+          <ul class="review-list" id="review-list"></ul>
+        </section>
+      </main>
+
+      <footer class="bottom-bar">
+        <button type="button" class="fab secondary" aria-label="资料">👤</button>
+        <button type="button" class="fab primary" id="btn-open-chat">聊天</button>
+        <button type="button" class="fab accent" aria-label="日程">📅</button>
+      </footer>
+    </div>
+
+    <!-- 聊天页 -->
+    <div id="screen-chat" class="screen">
+      <header class="chat-header">
+        <button type="button" class="icon-btn" id="btn-chat-back" aria-label="返回">‹</button>
+        <div class="chat-header-center">
+          <div class="chat-peer-name">Arzu</div>
+          <div class="chat-peer-status">今天在线</div>
+        </div>
+        <div class="chat-header-actions">
+          <button type="button" class="icon-btn chat-header-ico" aria-label="语音通话">📞</button>
+          <button type="button" class="icon-btn chat-header-ico" aria-label="更多">⋯</button>
+        </div>
+      </header>
+
+      <div class="chat-messages" id="chat-messages">
+        <div class="chat-time">02/20 13:06</div>
+        <div class="msg-row msg-row--in">
+          <img class="msg-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Arzu" alt="" width="36" height="36" />
+          <div class="msg-col">
+            <div class="msg-bubble msg-bubble--in">Hai</div>
+          </div>
+        </div>
+        <div class="msg-row msg-row--out">
+          <div class="msg-bubble msg-bubble--out">hii</div>
+        </div>
+        <div class="msg-row msg-row--in">
+          <img class="msg-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Arzu" alt="" width="36" height="36" />
+          <div class="msg-col">
+            <div class="msg-bubble msg-bubble--in">How are you</div>
+          </div>
+        </div>
+        <div class="msg-row msg-row--out">
+          <div class="msg-bubble msg-bubble--out">good 👍</div>
+        </div>
+        <div class="msg-row msg-row--in">
+          <img class="msg-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Arzu" alt="" width="36" height="36" />
+          <div class="msg-col">
+            <div class="msg-bubble msg-bubble--in">Good</div>
+            <button type="button" class="msg-translate" aria-label="翻译">译</button>
+          </div>
+        </div>
+        <div class="msg-row msg-row--out">
+          <div class="msg-bubble msg-bubble--out">how r u</div>
+        </div>
+      </div>
+
+      <div class="chat-compose">
+        <div class="review-toast" id="review-toast" role="status">
+          <p class="review-toast-text">你们聊了很久啦，要不要给对方一个评价？</p>
+          <button type="button" class="review-toast-btn" id="btn-open-review">马上评价</button>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" class="chat-input" placeholder="请输入…" autocomplete="off" />
+          <button type="button" class="chat-mic" aria-label="语音">🎤</button>
+        </div>
+        <div class="chat-toolbar">
+          <button type="button" class="tb-btn" aria-label="更多">＋</button>
+          <button type="button" class="tb-btn" aria-label="相册">🖼</button>
+          <button type="button" class="tb-btn" aria-label="表情">😊</button>
+          <button type="button" class="tb-btn" aria-label="礼物">🎁</button>
+          <button type="button" class="tb-btn" aria-label="翻译">文A</button>
+          <button type="button" class="tb-btn" aria-label="反馈">💬</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 评价浮层 -->
+    <div id="review-overlay" class="review-overlay" aria-hidden="true">
+      <div class="review-overlay-bg" id="review-overlay-bg"></div>
+      <div class="review-panel" role="dialog" aria-labelledby="review-panel-title">
+        <header class="review-panel-head">
+          <button type="button" class="icon-btn" id="btn-review-back" aria-label="关闭">‹</button>
+          <h2 class="review-panel-title" id="review-panel-title">评价语伴</h2>
+          <span class="review-panel-spacer"></span>
+        </header>
+        <div class="review-panel-body">
+          <p class="review-panel-sub">选择标签（可多选）</p>
+          <div class="review-tag-pick" id="review-tag-pick"></div>
+          <label class="review-label" for="review-comment">写评语</label>
+          <textarea id="review-comment" class="review-textarea" rows="5" placeholder="说说和 Ta 一起学语言的感受吧…"></textarea>
+        </div>
+        <footer class="review-panel-foot">
+          <button type="button" class="review-submit" id="btn-submit-review">提交评价</button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
