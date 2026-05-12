@@ -301,12 +301,13 @@ body {
 }
 
 .praise-card {
-  margin-top: 20px;
-  padding: 16px 14px 14px;
+  margin-top: 14px;
+  padding: 12px 14px 28px;
   border-radius: var(--radius-lg);
   background: var(--praise-bg);
   border: 1px solid #e2e8fb;
   box-shadow: var(--shadow);
+  position: relative;
 }
 
 .praise-head {
@@ -314,6 +315,7 @@ body {
   align-items: center;
   justify-content: flex-start;
   gap: 10px;
+  margin-bottom: 4px;
 }
 
 .praise-title {
@@ -342,6 +344,63 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+/* —— 资料页：语伴评价横滑卡片 —— */
+#review-list.review-carousel {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 0;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+}
+
+#review-list.review-carousel::-webkit-scrollbar {
+  height: 0;
+}
+
+#review-list.review-carousel {
+  scrollbar-width: none;
+}
+
+#review-list.review-carousel .review-item {
+  flex: 0 0 100%;
+  min-width: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  border-radius: 18px;
+}
+
+.review-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+}
+
+.review-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(124, 92, 255, 0.22);
+}
+
+.review-dot.is-active {
+  width: 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c5cff, #9b6dff);
 }
 
 .review-item {
@@ -382,6 +441,18 @@ body {
   color: var(--muted);
 }
 
+.review-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.review-thinks-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .thinks {
   margin-top: 8px;
   font-size: 12px;
@@ -398,11 +469,672 @@ body {
   font-weight: 500;
 }
 
+/* 资料页轮播卡片里的标签更小更紧凑 */
+#review-list .tags--praise {
+  margin-top: 4px;
+}
+
+#review-list .tags--praise span {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
 .review-text {
-  margin: 10px 0 0;
+  margin: 6px 0 0;
   font-size: 14px;
   line-height: 1.55;
   color: #2f3240;
+}
+
+/* 资料页轮播卡片整体更紧凑 */
+#review-list.review-carousel .review-item {
+  padding: 12px 12px 10px;
+}
+
+.reviews-manage-main {
+  flex: 1;
+  min-height: 0;
+}
+
+/* —— 我的访问 —— */
+.visitor-header {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 6px 8px 4px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.visitor-header-center {
+  text-align: center;
+  min-width: 0;
+}
+
+.visitor-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.visitor-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.visitor-banner {
+  margin: 14px 14px 10px;
+  padding: 2px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, #e8d6ff 0%, #d4e4ff 60%, #c8e0ff 100%);
+}
+
+.visitor-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.45);
+  border-radius: calc(var(--radius-lg) - 2px);
+  backdrop-filter: blur(4px);
+}
+
+.visitor-banner-avatars {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+}
+
+.visitor-banner-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-left: -10px;
+  background: #eee;
+}
+
+.visitor-banner-avatar:first-child {
+  margin-left: 0;
+}
+
+.visitor-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.visitor-banner-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3b2f6b;
+}
+
+.visitor-banner-desc {
+  font-size: 12px;
+  color: #5e5480;
+  margin-top: 2px;
+}
+
+.visitor-banner-btn {
+  flex-shrink: 0;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  color: #fff;
+  background: linear-gradient(90deg, #7c5cff, #9b6dff);
+  white-space: nowrap;
+}
+
+.visitor-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px 10px;
+}
+
+.visitor-tab {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.visitor-tab.is-active {
+  background: #fff2cc;
+  color: #b8860b;
+}
+
+.tab-icon {
+  margin-right: 4px;
+}
+
+.visitor-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.visitor-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.visitor-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.visitor-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #eee;
+  display: block;
+}
+
+.visitor-flag {
+  position: absolute;
+  bottom: -2px;
+  left: -2px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.visitor-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.visitor-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.visitor-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.visitor-verified {
+  font-size: 12px;
+  color: #22c55e;
+}
+
+.visitor-vip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #7c5cff, #b06bff);
+  color: #fff;
+  letter-spacing: 0.5px;
+}
+
+.visitor-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.visitor-tag {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.visitor-tag.purple {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.visitor-time {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.visitor-action-btn {
+  flex-shrink: 0;
+  border: 1px solid #d0c8ff;
+  background: var(--purple-soft);
+  color: var(--purple);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.reviews-start-btn {
+  width: 40px;
+  height: 36px;
+  font-size: 20px;
+  color: var(--purple);
+  background: rgba(124, 92, 255, 0.12);
+  border: 1px solid rgba(124, 92, 255, 0.18);
+}
+
+.reviews-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.reviews-tab {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 10px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+}
+
+.reviews-tab.is-active {
+  background: linear-gradient(90deg, #7c5cff, #9b6dff);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(124, 92, 255, 0.22);
+}
+
+.reviews-pane {
+  display: none;
+}
+
+.reviews-pane.reviews-pane--active {
+  display: block;
+}
+
+.given-pagination {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.given-page {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.load-more-wrap {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.load-more-wrap.is-hidden {
+  display: none;
+}
+
+.load-more-btn {
+  border: 1px solid #c8cef0;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--purple);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(124, 92, 255, 0.08);
+}
+
+.load-more-btn:active {
+  transform: scale(0.98);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.friend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+}
+
+.friend-item:active {
+  transform: scale(0.99);
+}
+
+.friend-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.friend-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.friend-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #eee;
+}
+
+/* 替换弹窗里的卡片：更像“可点选项” */
+#swap-visible-list .review-item {
+  cursor: pointer;
+}
+
+#swap-visible-list .review-item:active {
+  transform: scale(0.99);
+}
+
+.reviews-manage-lead {
+  margin: 0 0 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.reviews-manage-hint {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.reviews-manage-hint strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.reviews-manage-pane {
+  margin-bottom: 20px;
+  padding: 14px 12px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.reviews-manage-pane--public {
+  border-color: #c8d4f5;
+  background: linear-gradient(180deg, #f4f6ff 0%, #fafbff 100%);
+}
+
+.reviews-manage-pane--other {
+  border-color: #e8eaef;
+  background: #f8f9fb;
+}
+
+.reviews-manage-pane-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.reviews-manage-pane-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.reviews-manage-pane-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--tag-praise-bg);
+  color: var(--tag-praise-text);
+  white-space: nowrap;
+}
+
+.reviews-manage-pane-badge--muted {
+  background: var(--tag-hobby-bg);
+  color: var(--tag-hobby-text);
+}
+
+.reviews-manage-pane-desc {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.reviews-manage-pane .review-list {
+  gap: 12px;
+}
+
+.reviews-manage-pane .tags--praise {
+  gap: 6px;
+}
+
+.reviews-manage-pane .tags--praise span {
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.reviews-manage-empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: var(--radius-md);
+  border: 1px dashed #d0daf0;
+}
+
+.reviews-manage-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--radius-md);
+  padding: 12px 12px 10px;
+  border: 1px solid #e8ecf8;
+  box-shadow: var(--shadow);
+}
+
+.review-item--manage {
+  position: relative;
+}
+
+.review-menu-trigger {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 18px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  line-height: 1;
+  border-radius: 8px;
+  user-select: none;
+}
+
+.review-menu-trigger:active {
+  background: rgba(0,0,0,0.05);
+}
+
+.review-menu {
+  display: none;
+  position: absolute;
+  top: 36px;
+  right: 10px;
+  z-index: 10;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(24, 32, 79, 0.12);
+  border: 1px solid var(--line);
+  padding: 6px;
+  min-width: 160px;
+}
+
+.review-menu.is-open {
+  display: block;
+}
+
+.review-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.review-menu-item:hover,
+.review-menu-item:active {
+  background: #f5f6fa;
+}
+
+.review-menu-delete {
+  color: #c43d3d;
+}
+
+.reviews-manage-actions {
+  display: none;
+}
+
+.reviews-manage-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.reviews-manage-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-track {
+  width: 44px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background: #d8dbe5;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.reviews-manage-toggle input:checked + .toggle-track {
+  background: linear-gradient(90deg, #7c5cff, #9b6dff);
+}
+
+.reviews-manage-toggle input:checked + .toggle-track .toggle-thumb {
+  transform: translateX(18px);
+}
+
+.mg-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.mg-btn:active {
+  transform: scale(0.98);
+}
+
+.mg-btn--danger {
+  border-color: #f5c4c4;
+  color: #c43d3d;
+  background: #fff8f8;
+}
+
+.mg-btn-row {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.review-item--manage {
+  position: relative;
+}
+
+.review-item--manage .reviews-manage-actions {
+  margin-top: 10px;
+  padding-top: 10px;
 }
 
 .bottom-bar {
@@ -441,6 +1173,8 @@ body {
 .fab.accent {
   width: 48px;
   height: 48px;
+  min-width: 48px;
+  flex-shrink: 0;
   border-radius: 50%;
   font-size: 18px;
 }
@@ -488,6 +1222,11 @@ body {
   display: flex;
   align-items: center;
   gap: 2px;
+}
+
+.chat-header-spacer {
+  width: 44px;
+  flex-shrink: 0;
 }
 
 .chat-header-ico {
@@ -589,10 +1328,29 @@ body {
   border-radius: var(--radius-md);
   background: linear-gradient(135deg, #f3f0ff, #eef6ff);
   border: 1px solid #e0dcff;
+  position: relative;
 }
 
 .review-toast.is-hidden {
   display: none;
+}
+
+.review-toast-close {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+
+.review-toast-close:active {
+  background: rgba(0,0,0,0.06);
 }
 
 .review-toast-text {
@@ -601,6 +1359,7 @@ body {
   font-size: 13px;
   line-height: 1.45;
   color: #3a3d4d;
+  padding-right: 20px;
 }
 
 .review-toast-btn {
@@ -615,6 +1374,92 @@ body {
   color: #fff;
   background: linear-gradient(90deg, #7c5cff, #9b6dff);
   white-space: nowrap;
+}
+
+/* —— Toast 提示 —— */
+.toast {
+  position: fixed;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  background: rgba(30, 30, 40, 0.88);
+  color: #fff;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast.is-show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* —— 入口引导半窗 —— */
+.guide-overlay-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+.guide-panel-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 24px;
+}
+
+.guide-screenshot {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #f3f0ff, #eef6ff);
+  border: 1px solid #e0dcff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.guide-screenshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.guide-screenshot-placeholder {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--purple);
+}
+
+.guide-desc {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  margin: 0;
+}
+
+.guide-desc strong {
+  color: var(--purple);
 }
 
 .chat-input-row {
@@ -673,20 +1518,21 @@ body {
 }
 
 /* —— 评价浮层 —— */
+/* 关闭时必须 display:none：部分环境下 visibility/pointer-events 仍会让子层挡住底栏左侧 👤 */
 .review-overlay {
   position: absolute;
   inset: 0;
   z-index: 40;
-  display: flex;
+  display: none;
   align-items: flex-end;
   justify-content: center;
-  pointer-events: none;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 .review-overlay.is-open {
+  display: flex;
   pointer-events: auto;
   opacity: 1;
   visibility: visible;

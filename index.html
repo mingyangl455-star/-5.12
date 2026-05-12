@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=menu1" />
 </head>
 <body>
   <div class="phone">
@@ -78,15 +78,23 @@
               语伴评价
             </div>
           </div>
-          <p class="praise-hint">学语言伙伴留下的标签与文字评价，展示在个人资料下方。</p>
-          <ul class="review-list" id="review-list"></ul>
+          <ul class="review-list review-carousel" id="review-list" aria-label="语伴评价卡片轮播"></ul>
+          <div class="review-dots" id="review-dots" aria-label="语伴评价分页"></div>
         </section>
       </main>
 
       <footer class="bottom-bar">
-        <button type="button" class="fab secondary" aria-label="资料">👤</button>
+        <button
+          type="button"
+          class="fab secondary"
+          id="btn-open-reviews-manage"
+          aria-label="语伴评价"
+          onclick="openReviewsManageScreen(event)"
+        >
+          👤
+        </button>
         <button type="button" class="fab primary" id="btn-open-chat">聊天</button>
-        <button type="button" class="fab accent" aria-label="日程">📅</button>
+        <button type="button" class="fab accent" id="btn-open-visitor" aria-label="我的访问">👁</button>
       </footer>
     </div>
 
@@ -138,6 +146,7 @@
 
       <div class="chat-compose">
         <div class="review-toast" id="review-toast" role="status">
+          <button type="button" class="review-toast-close" id="btn-review-toast-close" aria-label="关闭">×</button>
           <p class="review-toast-text">你们聊了很久啦，要不要给对方一个评价？</p>
           <button type="button" class="review-toast-btn" id="btn-open-review">马上评价</button>
         </div>
@@ -155,6 +164,282 @@
         </div>
       </div>
     </div>
+
+    <!-- 我的访问 -->
+    <div id="screen-visitor" class="screen">
+      <header class="visitor-header">
+        <button type="button" class="icon-btn" id="btn-visitor-back" aria-label="返回">‹</button>
+        <div class="visitor-header-center">
+          <div class="visitor-title">我的访问</div>
+        </div>
+        <div class="visitor-header-actions">
+          <button type="button" class="icon-btn" id="btn-visitor-reviews" aria-label="语伴评价">💬</button>
+          <button type="button" class="icon-btn" aria-label="更多" style="font-size:22px">⚡</button>
+        </div>
+      </header>
+
+      <main class="scroll">
+        <!-- Banner -->
+        <div class="visitor-banner">
+          <div class="visitor-banner-inner">
+            <div class="visitor-banner-avatars">
+              <img class="visitor-banner-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=A" alt="" />
+              <img class="visitor-banner-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=B" alt="" />
+              <img class="visitor-banner-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=C" alt="" />
+              <img class="visitor-banner-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=D" alt="" />
+            </div>
+            <div class="visitor-banner-text">
+              <div class="visitor-banner-title">想被更多人看到吗？</div>
+              <div class="visitor-banner-desc">获得新访客和聊天</div>
+            </div>
+            <button type="button" class="visitor-banner-btn">立即尝试 ›</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="visitor-tabs" role="tablist" aria-label="访问类型">
+          <button type="button" class="visitor-tab is-active" role="tab" aria-selected="true">
+            <span class="tab-icon">👑</span>谁看了我
+          </button>
+          <button type="button" class="visitor-tab" role="tab" aria-selected="false">我看了谁</button>
+          <button type="button" class="visitor-tab" role="tab" aria-selected="false">谁赞了我</button>
+        </div>
+
+        <!-- Visitor List -->
+        <ul class="visitor-list" id="visitor-list">
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Maria" alt="" />
+              <span class="visitor-flag">🇵🇭</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">Maria</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag purple">曾经和你聊过天</span>
+              </div>
+              <div class="visitor-time">昨天</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Bruce" alt="" />
+              <span class="visitor-flag">🇷🇺</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">Bruce</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag">也在学习</span>
+                <span class="visitor-tag purple">英语</span>
+              </div>
+              <div class="visitor-time">星期日</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alex" alt="" />
+              <span class="visitor-flag">🇧🇷</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">Alex Moc</span>
+                <span class="visitor-verified">✅</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag purple">曾经和你聊过天</span>
+              </div>
+              <div class="visitor-time">星期日</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SuRen" alt="" />
+              <span class="visitor-flag">🇹🇷</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">Su Ren</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag purple">与你年龄相仿</span>
+              </div>
+              <div class="visitor-time">星期日</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sneha" alt="" />
+              <span class="visitor-flag">🇮🇳</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">Sneha</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag">也在学习</span>
+                <span class="visitor-tag purple">英语</span>
+              </div>
+              <div class="visitor-time">星期五</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=XiaoXuan" alt="" />
+              <span class="visitor-flag">🇨🇳</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">小璇听世界</span>
+                <span class="visitor-vip">VIP</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag">距离你</span>
+                <span class="visitor-tag purple">4 公里</span>
+              </div>
+              <div class="visitor-time">星期五</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+          <li class="visitor-item">
+            <div class="visitor-avatar-wrap">
+              <img class="visitor-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=GT" alt="" />
+              <span class="visitor-flag">🇨🇳</span>
+            </div>
+            <div class="visitor-body">
+              <div class="visitor-name-row">
+                <span class="visitor-name">GT</span>
+                <span class="visitor-vip">VIP</span>
+              </div>
+              <div class="visitor-tags">
+                <span class="visitor-tag">距离你</span>
+                <span class="visitor-tag purple">4 公里</span>
+              </div>
+              <div class="visitor-time">星期四</div>
+            </div>
+            <button type="button" class="visitor-action-btn">打招呼</button>
+          </li>
+        </ul>
+      </main>
+    </div>
+
+    <!-- 语伴评价 · 管理（本人） -->
+    <div id="screen-reviews-manage" class="screen">
+      <header class="chat-header">
+        <button type="button" class="icon-btn" id="btn-reviews-manage-back" aria-label="返回">‹</button>
+        <div class="chat-header-center">
+          <div class="chat-peer-name">语伴评价</div>
+          <div class="chat-peer-status">对外展示最多 3 条</div>
+        </div>
+        <button type="button" class="icon-btn reviews-start-btn" id="btn-start-given-review" aria-label="发起评价">＋</button>
+      </header>
+      <main class="reviews-manage-main scroll" id="reviews-manage-scroll">
+        <div class="reviews-tabs" role="tablist" aria-label="语伴评价设置切换">
+          <button type="button" class="reviews-tab is-active" id="tab-received" role="tab" aria-selected="true">别人对我的评价</button>
+          <button type="button" class="reviews-tab" id="tab-given" role="tab" aria-selected="false">我对别人的评价</button>
+        </div>
+
+        <!-- 左 tab：别人对我的评价 -->
+        <div id="pane-received" class="reviews-pane reviews-pane--active" role="tabpanel" aria-labelledby="tab-received">
+          <section class="reviews-manage-pane reviews-manage-pane--public" aria-labelledby="mg-pane-public-title">
+            <div class="reviews-manage-pane-head">
+              <h2 class="reviews-manage-pane-title" id="mg-pane-public-title">语伴评价</h2>
+              <span class="reviews-manage-pane-badge">对外展示</span>
+            </div>
+            <p class="reviews-manage-pane-desc">将展示在个人档案「语伴评价」模块中</p>
+            <ul class="review-list" id="review-list-manage-public"></ul>
+            <div class="load-more-wrap is-hidden" id="load-more-public" aria-hidden="true">
+              <button type="button" class="load-more-btn" id="btn-load-more-public">加载更多</button>
+            </div>
+          </section>
+
+          <section class="reviews-manage-pane reviews-manage-pane--other" aria-labelledby="mg-pane-other-title">
+            <div class="reviews-manage-pane-head">
+              <h2 class="reviews-manage-pane-title" id="mg-pane-other-title">其他评价</h2>
+              <span class="reviews-manage-pane-badge reviews-manage-pane-badge--muted">未对外展示</span>
+            </div>
+            <p class="reviews-manage-pane-desc">仅自己可见，开启「对外展示」后会移入上一栏</p>
+            <ul class="review-list" id="review-list-manage-other"></ul>
+            <div class="load-more-wrap is-hidden" id="load-more-other" aria-hidden="true">
+              <button type="button" class="load-more-btn" id="btn-load-more-other">加载更多</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- 右 tab：我对别人的评价 -->
+        <div id="pane-given" class="reviews-pane" role="tabpanel" aria-labelledby="tab-given">
+          <p class="reviews-manage-lead">我对别人的评价</p>
+          <p class="reviews-manage-hint">展示我已对谁做出评价（每页最多 10 条，可翻页）。右上角可「发起评价」。</p>
+
+          <ul class="review-list" id="given-review-list"></ul>
+          <div class="given-pagination" id="given-pagination" aria-label="分页">
+            <button type="button" class="mg-btn" id="btn-given-prev">上一页</button>
+            <span class="given-page" id="given-page-indicator">第 1 页</span>
+            <button type="button" class="mg-btn" id="btn-given-next">下一页</button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 发起评价：完整页面 -->
+    <div id="screen-given-review" class="screen">
+      <header class="chat-header">
+        <button type="button" class="icon-btn" id="btn-given-screen-back" aria-label="返回">‹</button>
+        <div class="chat-header-center">
+          <div class="chat-peer-name">发起评价</div>
+          <div class="chat-peer-status" id="given-screen-sub">选择好友</div>
+        </div>
+        <div class="chat-header-spacer" aria-hidden="true"></div>
+      </header>
+
+      <main class="scroll" id="given-screen-scroll">
+        <!-- step 1: 选好友 -->
+        <section id="given-step-pick">
+          <p class="review-panel-sub">选择符合评价条件的好友</p>
+          <div class="friend-list" id="friend-list"></div>
+        </section>
+
+        <!-- step 2: 写评价 -->
+        <section id="given-step-form" class="is-hidden" aria-hidden="true">
+          <p class="review-panel-sub">评价对象：<strong id="given-target-name">-</strong></p>
+          <p class="review-panel-sub" style="margin-top:10px">选择标签（可多选）</p>
+          <div class="review-tag-pick" id="given-tag-pick"></div>
+          <label class="review-label" for="given-comment">写评语</label>
+          <textarea id="given-comment" class="review-textarea" rows="5" placeholder="说说你对 Ta 的印象吧…"></textarea>
+        </section>
+      </main>
+
+      <footer class="review-panel-foot">
+        <button type="button" class="review-submit" id="btn-submit-given-review">提交评价</button>
+      </footer>
+    </div>
+
+    <!-- 对外展示替换弹窗 -->
+    <div id="swap-visible-overlay" class="review-overlay" aria-hidden="true">
+      <div class="review-overlay-bg" id="swap-visible-overlay-bg"></div>
+      <div class="review-panel" role="dialog" aria-labelledby="swap-visible-title">
+        <header class="review-panel-head">
+          <button type="button" class="icon-btn" id="btn-swap-visible-back" aria-label="关闭">‹</button>
+          <h2 class="review-panel-title" id="swap-visible-title">替换对外展示</h2>
+          <span class="review-panel-spacer"></span>
+        </header>
+        <div class="review-panel-body">
+          <p class="review-panel-sub">目前最多展示 3 条评价</p>
+          <p class="reviews-manage-hint" style="margin-top:8px">想把这个评价替换为以下哪一个？点选一张卡片即可替换。</p>
+          <ul class="review-list" id="swap-visible-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast-msg" role="status" aria-live="polite"></div>
 
     <!-- 评价浮层 -->
     <div id="review-overlay" class="review-overlay" aria-hidden="true">
@@ -176,8 +461,25 @@
         </footer>
       </div>
     </div>
+
+    <!-- 入口引导半窗 -->
+    <div id="guide-overlay" class="review-overlay" aria-hidden="true">
+      <div class="review-overlay-bg" id="guide-overlay-bg"></div>
+      <div class="review-panel" role="dialog" aria-labelledby="guide-title">
+        <button type="button" class="icon-btn guide-overlay-close" id="btn-guide-close" aria-label="关闭">×</button>
+        <div class="review-panel-body guide-panel-body">
+          <div class="guide-screenshot">
+            <div class="guide-screenshot-placeholder">入口截图展示</div>
+          </div>
+          <p class="guide-desc">后续可以在<strong>我的访客</strong>右上角进入重新评价哦</p>
+        </div>
+        <footer class="review-panel-foot">
+          <button type="button" class="review-submit" id="btn-guide-ok">我知道了</button>
+        </footer>
+      </div>
+    </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=compact1"></script>
 </body>
 </html>
